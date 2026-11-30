@@ -31,6 +31,21 @@ public class SensorTests
     }
 
     [Fact]
+    public void Constructor_CreatesAirQualitySensor_WhenCategoryIsAirQuality()
+    {
+        // Act
+        Sensor sensor = new(
+            new DeviceId(Guid.NewGuid()),
+            SensorCategory.AirQuality,
+            "Air Quality Sensor",
+            "Sensor Model"
+        );
+
+        // Assert
+        Assert.Equal(SensorCategory.AirQuality, sensor.Category);
+    }
+
+    [Fact]
     public void Constructor_TrimsNameAndModel_WhenArgumentsContainWhiteSpace()
     {
         // Arrange
