@@ -26,6 +26,8 @@ public static class DependencyInjection
         
         services.AddScoped<ISensorReader, EfSensorReader>();
 
+        services.AddScoped<IAirQualityMeasurementReader, EfAirQualityMeasurementReader>();
+        services.AddScoped<IAirQualityMeasurementWriter, EfAirQualityMeasurementWriter>();
         services.AddScoped<IClimateMeasurementReader, EfClimateMeasurementReader>();
         services.AddScoped<IClimateMeasurementWriter, EfClimateMeasurementWriter>();
 
