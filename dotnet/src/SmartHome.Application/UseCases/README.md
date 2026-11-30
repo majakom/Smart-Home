@@ -44,6 +44,29 @@ Retrieves a sensor by its ID.
 
 ## Telemetry
 
+### Record air-quality measurement
+
+**Location:** `Telemetry/RecordAirQualityMeasurement/`
+
+Records an air-quality reading received from a telemetry source.
+
+1. Validate the source message ID, device and sensor IDs, UTC timestamp, and PM2.5 and PM10 rangess (0.0–999.9 µg/m³).
+2. Verify that the sensor exists, belongs to the supplied device, both are enabled, and the sensor category is AirQuality.
+3. Create a Domain `AirQualityMeasurement`, timestamp it with the current receive time, and ask `IAirQualityMeasurementWriter` to store it.
+4. Mark the device as seen with the same receive timestamp, including when the measurement is a duplicate.
+5. Return `Recorded` with the measurement ID, `Duplicate`, or `Rejected` with a rejection reason.
+
+### Get air-quality measurements for a sensor
+
+**Location:** `Telemetry/GetSensorAirQualityMeasurements/`
+
+Retrieves air-quality measurements for one sensor within an inclusive UTC time range.
+
+1. Validate the UTC time range and the requested limit (default 100, maximum 500).
+2. Verify that the sensor ID is valid, the sensor exists, and it measures air-quality data.
+3. Ask `IAirQualityMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+4. Return the measurements or a query failure reason.
+
 ### Record climate measurement
 
 **Location:** `Telemetry/RecordClimateMeasurement/`

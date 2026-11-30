@@ -9,7 +9,7 @@ The Domain, Application, PostgreSQL Infrastructure, DbMigrator, climate telemetr
 | Project | Current responsibility | References | Guide |
 | --- | --- | --- | --- |
 | `SmartHome.Domain` | Business entities, value objects, and rules; no infrastructure dependencies. | None | [README](SmartHome.Domain/README.md) |
-| `SmartHome.Application` | Climate measurement use case, validation, and ports for persistence. | `Domain` | [README](SmartHome.Application/README.md), [Use cases](SmartHome.Application/UseCases/README.md) |
+| `SmartHome.Application` | Climate and air-quality measurement use cases, validation, and ports for persistence. | `Domain` | [README](SmartHome.Application/README.md), [Use cases](SmartHome.Application/UseCases/README.md) |
 | `SmartHome.Infrastructure` | PostgreSQL persistence adapters, EF Core mappings, and migrations. | `Application`, `Domain` | [README](SmartHome.Infrastructure/README.md) |
 | `SmartHome.Api` | HTTP API for listing devices and sensors and querying a sensor's climate measurements; includes liveness and PostgreSQL readiness checks. | `Application`, `Infrastructure` | [README](SmartHome.Api/README.md) |
 | `SmartHome.TelemetryWorker` | Receives climate telemetry over MQTT and records measurements through Application. | `Application`, `Infrastructure` | [README](SmartHome.TelemetryWorker/README.md), [MQTT topics](SmartHome.TelemetryWorker/Mqtt/Topics/README.md) |

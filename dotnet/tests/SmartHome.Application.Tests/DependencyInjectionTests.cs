@@ -8,7 +8,9 @@ using SmartHome.Application.UseCases.Devices.GetDevices;
 using SmartHome.Application.UseCases.Sensors.GetSensorById;
 using SmartHome.Application.UseCases.Sensors.GetSensors;
 using SmartHome.Application.UseCases.Telemetry.GetSensorClimateMeasurements;
+using SmartHome.Application.UseCases.Telemetry.GetSensorAirQualityMeasurements;
 using SmartHome.Application.UseCases.Telemetry.RecordClimateMeasurement;
+using SmartHome.Application.UseCases.Telemetry.RecordAirQualityMeasurement;
 using SmartHome.Application.UseCases.Telemetry.Shared.Validation;
 
 namespace SmartHome.Application.Tests;
@@ -24,6 +26,8 @@ public class DependencyInjectionTests
         services.AddSingleton(Substitute.For<ISensorReader>());
         services.AddSingleton(Substitute.For<IDeviceReader>());
         services.AddSingleton(Substitute.For<IDevicePresenceWriter>());
+        services.AddSingleton(Substitute.For<IAirQualityMeasurementReader>());
+        services.AddSingleton(Substitute.For<IAirQualityMeasurementWriter>());
         services.AddSingleton(Substitute.For<IClimateMeasurementReader>());
         services.AddSingleton(Substitute.For<IClimateMeasurementWriter>());
 
@@ -45,6 +49,9 @@ public class DependencyInjectionTests
         TelemetryRequestValidator? telemetryRequestValidator = 
             scope1.ServiceProvider.GetService<TelemetryRequestValidator>();
 
+        RecordAirQualityMeasurementRequestValidator? recordAirQualityMeasurementRequestValidator =
+            scope1.ServiceProvider.GetService<RecordAirQualityMeasurementRequestValidator>();
+
         RecordClimateMeasurementRequestValidator? recordClimateMeasurementRequestValidator = 
             scope1.ServiceProvider.GetService<RecordClimateMeasurementRequestValidator>();
 
@@ -63,11 +70,17 @@ public class DependencyInjectionTests
         TelemetryQuerySensorValidator? telemetryQuerySensorValidator =
             scope1.ServiceProvider.GetService<TelemetryQuerySensorValidator>();
 
+        GetSensorAirQualityMeasurementsUseCase? getSensorAirQualityMeasurementsUseCase =
+            scope1.ServiceProvider.GetService<GetSensorAirQualityMeasurementsUseCase>();
+
         GetSensorClimateMeasurementsUseCase? getSensorClimateMeasurementsUseCase =
             scope1.ServiceProvider.GetService<GetSensorClimateMeasurementsUseCase>();
 
         TelemetrySourceValidator? telemetrySourceValidator = 
             scope1.ServiceProvider.GetService<TelemetrySourceValidator>();
+
+        RecordAirQualityMeasurementUseCase? recordAirQualityMeasurementUseCase =
+            scope1.ServiceProvider.GetService<RecordAirQualityMeasurementUseCase>();
 
         RecordClimateMeasurementUseCase? recordClimateMeasurementUseCase = 
             scope1.ServiceProvider.GetService<RecordClimateMeasurementUseCase>();
@@ -76,6 +89,7 @@ public class DependencyInjectionTests
         Assert.NotNull(telemetryQueryValidator);
 
         Assert.NotNull(telemetryRequestValidator);
+        Assert.NotNull(recordAirQualityMeasurementRequestValidator);
         Assert.NotNull(recordClimateMeasurementRequestValidator);
 
         Assert.NotNull(getDeviceByIdUse);
@@ -85,9 +99,11 @@ public class DependencyInjectionTests
         Assert.NotNull(getSensorsUseCase);
 
         Assert.NotNull(telemetryQuerySensorValidator);
+        Assert.NotNull(getSensorAirQualityMeasurementsUseCase);
         Assert.NotNull(getSensorClimateMeasurementsUseCase);
         
         Assert.NotNull(telemetrySourceValidator);
+        Assert.NotNull(recordAirQualityMeasurementUseCase);
         Assert.NotNull(recordClimateMeasurementUseCase);
 
         Assert.Same(
@@ -103,6 +119,11 @@ public class DependencyInjectionTests
         Assert.Same(
             telemetryRequestValidator,
             scope2.ServiceProvider.GetRequiredService<TelemetryRequestValidator>()
+        );
+
+        Assert.Same(
+            recordAirQualityMeasurementRequestValidator,
+            scope2.ServiceProvider.GetRequiredService<RecordAirQualityMeasurementRequestValidator>()
         );
 
         Assert.Same(
@@ -136,6 +157,11 @@ public class DependencyInjectionTests
         );
 
         Assert.NotSame(
+            getSensorAirQualityMeasurementsUseCase,
+            scope2.ServiceProvider.GetRequiredService<GetSensorAirQualityMeasurementsUseCase>()
+        );
+
+        Assert.NotSame(
             getSensorClimateMeasurementsUseCase,
             scope2.ServiceProvider.GetRequiredService<GetSensorClimateMeasurementsUseCase>()
         );
@@ -143,6 +169,11 @@ public class DependencyInjectionTests
         Assert.NotSame(
             telemetrySourceValidator,
             scope2.ServiceProvider.GetRequiredService<TelemetrySourceValidator>()
+        );
+
+        Assert.NotSame(
+            recordAirQualityMeasurementUseCase,
+            scope2.ServiceProvider.GetRequiredService<RecordAirQualityMeasurementUseCase>()
         );
 
         Assert.NotSame(
