@@ -92,42 +92,41 @@ public class GetSensorClimateMeasurementsUseCaseTests
         );
     }
 
-    // TODO:  Add a category-mismatch test when SensorCategory has another valid value.
-    // [Fact]
-    // public async Task ExecuteAsync_ReturnsFailure_WhenSensorCategoryDoesNotMatch()
-    // {
-    //     // Arrange
-    //     Device device = CreateDevice();
-    //     Sensor sensor = new Sensor(
-    //         device.Id,
-    //         SensorCategory.NOT_CURRENTLY_AVAILABLE,
-    //         "Sensor Name",
-    //         "Sensor Model"
-    //     );
+    [Fact]
+    public async Task ExecuteAsync_ReturnsFailure_WhenSensorCategoryDoesNotMatch()
+    {
+        // Arrange
+        Device device = CreateDevice();
+        Sensor sensor = new Sensor(
+            device.Id,
+            SensorCategory.AirQuality,
+            "Sensor Name",
+            "Sensor Model"
+        );
 
-    //     GetSensorClimateMeasurementsRequest request = CreateRequest(sensor.Id);
+        GetSensorClimateMeasurementsRequest request = CreateRequest(sensor.Id);
 
-    //     _sensorReader.GetByIdAsync(
-    //         request.SensorId,
-    //         Arg.Any<CancellationToken>()
-    //     ).Returns(Task.FromResult<Sensor?>(sensor));
+        _sensorReader.GetByIdAsync(
+            request.SensorId,
+            Arg.Any<CancellationToken>()
+        ).Returns(Task.FromResult<Sensor?>(sensor));
 
-    //     // Act
-    //     GetSensorClimateMeasurementsResult result = await _useCase.ExecuteAsync(request);
+        // Act
+        GetSensorClimateMeasurementsResult result = await _useCase.ExecuteAsync(request);
 
-    //     // Assert
-    //     Assert.Equal(TelemetryQueryOutcome.Failed, result.Outcome);
-    //     Assert.Equal(TelemetryQueryFailureReason.InvalidSensorCategory, result.FailureReason);
-    //     Assert.Empty(result.Measurements);
+        // Assert
+        Assert.Equal(TelemetryQueryOutcome.Failed, result.Outcome);
+        Assert.Equal(TelemetryQueryFailureReason.InvalidSensorCategory, result.FailureReason);
+        Assert.Empty(result.Measurements);
 
-    //     await _measurementReader.DidNotReceive().GetBySensorIdAsync(
-    //         Arg.Any<SensorId>(),
-    //         Arg.Any<DateTime>(),
-    //         Arg.Any<DateTime>(),
-    //         Arg.Any<int>(),
-    //         Arg.Any<CancellationToken>()
-    //     );
-    // }
+        await _measurementReader.DidNotReceive().GetBySensorIdAsync(
+            Arg.Any<SensorId>(),
+            Arg.Any<DateTime>(),
+            Arg.Any<DateTime>(),
+            Arg.Any<int>(),
+            Arg.Any<CancellationToken>()
+        );
+    }
 
     [Fact]
     public async Task ExecuteAsync_ReturnsSuccessWithMeasurements_WhenQueryAndSensorAreValid()

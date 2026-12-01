@@ -18,11 +18,13 @@ SmartHome.Application/
 │   │   ├── GetSensorById/ # Retrieve one sensor
 │   │   └── GetSensors/    # Retrieve all sensors
 │   └── Telemetry/
-│       ├── GetSensorClimateMeasurements/ # Query climate measurements for a sensor
-│       ├── RecordClimateMeasurement/     # Record an incoming climate measurement
+│       ├── GetSensorAirQualityMeasurements/ # Query air-quality measurements for a sensor
+│       ├── GetSensorClimateMeasurements/    # Query climate measurements for a sensor
+│       ├── RecordAirQualityMeasurement/     # Record an incoming air-quality measurement
+│       ├── RecordClimateMeasurement/        # Record an incoming climate measurement
 │       └── Shared/
-│           ├── Results/                  # Outcomes and rejection reasons
-│           └── Validation/               # Shared telemetry validation
+│           ├── Results/    # Outcomes and rejection reasons
+│           └── Validation/ # Shared telemetry validation
 └── DependencyInjection.cs
 ```
 

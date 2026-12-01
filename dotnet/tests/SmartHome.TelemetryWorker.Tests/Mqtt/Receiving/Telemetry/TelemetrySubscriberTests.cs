@@ -88,7 +88,7 @@ public class TelemetrySubscriberTests
     }
 
     [Fact]
-    public async Task SubscribeAsync_UsesClimateFilterAndAtLeastOnceQos()
+    public async Task SubscribeAsync_UsesClimateAndAirQualityFiltersWithAtLeastOnceQos()
     {
         // Arrange
         IMqttClient mqttClient = Substitute.For<IMqttClient>();
@@ -126,16 +126,30 @@ public class TelemetrySubscriberTests
 
         Assert.NotNull(actualOptions);
 
-        var topicFilter = Assert.Single(actualOptions!.TopicFilters);
-
-        Assert.Equal(
-            TelemetryTopicFilters.ForCategory(SensorCategory.Climate),
-            topicFilter.Topic
-        );
-
-        Assert.Equal(
-            MqttQualityOfServiceLevel.AtLeastOnce,
-            topicFilter.QualityOfServiceLevel
+        Assert.Collection(
+            actualOptions!.TopicFilters,
+            topicFilter =>
+            {
+                Assert.Equal(
+                    TelemetryTopicFilters.ForCategory(SensorCategory.AirQuality),
+                    topicFilter.Topic
+                );
+                Assert.Equal(
+                    MqttQualityOfServiceLevel.AtLeastOnce,
+                    topicFilter.QualityOfServiceLevel
+                );
+            },
+            topicFilter =>
+            {
+                Assert.Equal(
+                    TelemetryTopicFilters.ForCategory(SensorCategory.Climate),
+                    topicFilter.Topic
+                );
+                Assert.Equal(
+                    MqttQualityOfServiceLevel.AtLeastOnce,
+                    topicFilter.QualityOfServiceLevel
+                );
+            }
         );
     }
 

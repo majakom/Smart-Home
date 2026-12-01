@@ -130,7 +130,8 @@ public class ClimateMeasurementMappingTests
                 {
                     nameof(ClimateMeasurement.SensorId),
                     nameof(ClimateMeasurement.SourceMessageId)
-                }));
+                })
+        );
 
         IIndex measuredAtIndex = Assert.Single(
             measurement.GetIndexes(),

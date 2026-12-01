@@ -47,10 +47,16 @@ public class DependencyInjectionTests
         ISensorReader sensorReader =
             scope1.ServiceProvider.GetRequiredService<ISensorReader>();
 
-        IClimateMeasurementReader measurementReader =
+        IAirQualityMeasurementReader airQualityMeasurementReader =
+            scope1.ServiceProvider.GetRequiredService<IAirQualityMeasurementReader>();
+
+        IAirQualityMeasurementWriter airQualityMeasurementWriter =
+            scope1.ServiceProvider.GetRequiredService<IAirQualityMeasurementWriter>();
+
+        IClimateMeasurementReader climateMeasurementReader =
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementReader>();
 
-        IClimateMeasurementWriter measurementWriter =
+        IClimateMeasurementWriter climateMeasurementWriter =
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>();
 
         // Assert
@@ -59,8 +65,11 @@ public class DependencyInjectionTests
         
         Assert.IsType<EfSensorReader>(sensorReader);
 
-        Assert.IsType<EfClimateMeasurementReader>(measurementReader);
-        Assert.IsType<EfClimateMeasurementWriter>(measurementWriter);
+        Assert.IsType<EfAirQualityMeasurementReader>(airQualityMeasurementReader);
+        Assert.IsType<EfAirQualityMeasurementWriter>(airQualityMeasurementWriter);
+
+        Assert.IsType<EfClimateMeasurementReader>(climateMeasurementReader);
+        Assert.IsType<EfClimateMeasurementWriter>(climateMeasurementWriter);
 
         Assert.Same(
             dbContext,
@@ -83,12 +92,22 @@ public class DependencyInjectionTests
         );
 
         Assert.Same(
-            measurementReader,
+            airQualityMeasurementReader,
+            scope1.ServiceProvider.GetRequiredService<IAirQualityMeasurementReader>()
+        );
+
+        Assert.Same(
+            airQualityMeasurementWriter,
+            scope1.ServiceProvider.GetRequiredService<IAirQualityMeasurementWriter>()
+        );
+
+        Assert.Same(
+            climateMeasurementReader,
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementReader>()
         );
 
         Assert.Same(
-            measurementWriter,
+            climateMeasurementWriter,
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>()
         );
 
@@ -113,12 +132,22 @@ public class DependencyInjectionTests
         );
 
         Assert.NotSame(
-            measurementReader,
+            airQualityMeasurementReader,
+            scope2.ServiceProvider.GetRequiredService<IAirQualityMeasurementReader>()
+        );
+
+        Assert.NotSame(
+            airQualityMeasurementWriter,
+            scope2.ServiceProvider.GetRequiredService<IAirQualityMeasurementWriter>()
+        );
+
+        Assert.NotSame(
+            climateMeasurementReader,
             scope2.ServiceProvider.GetRequiredService<IClimateMeasurementReader>()
         );
 
         Assert.NotSame(
-            measurementWriter,
+            climateMeasurementWriter,
             scope2.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>()
         );
     }

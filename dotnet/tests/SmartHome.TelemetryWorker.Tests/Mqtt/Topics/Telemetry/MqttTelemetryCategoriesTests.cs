@@ -6,6 +6,23 @@ namespace SmartHome.TelemetryWorker.Tests.Mqtt.Topics.Telemetry;
 public sealed class MqttTelemetryCategoriesTests
 {
     [Fact]
+    public void TryParse_ReturnsTrue_WhenValueIsAirQuality()
+    {
+        // Arrange
+        string value = "air-quality";
+
+        // Act
+        bool result = MqttTelemetryCategories.TryParse(
+            value,
+            out SensorCategory category
+        );
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal(SensorCategory.AirQuality, category);
+    }
+    
+    [Fact]
     public void TryParse_ReturnsTrue_WhenValueIsClimate()
     {
         // Arrange
@@ -26,6 +43,12 @@ public sealed class MqttTelemetryCategoriesTests
     [InlineData(null)]
     [InlineData("unknown")]
     [InlineData("")]
+    [InlineData("Air-Quality")]
+    [InlineData("AIR-QUALITY")]
+    [InlineData("AIRQUALITY")]
+    [InlineData("airquality")]
+    [InlineData("airQuality")]
+    [InlineData("AirQuality")]
     [InlineData("Climate")]
     [InlineData("CLIMATE")]
     public void TryParse_ReturnsFalse_WhenCategoryIsUnsupported(string? value)
@@ -52,6 +75,19 @@ public sealed class MqttTelemetryCategoriesTests
 
         // Assert
         Assert.Equal("climate", result);
+    }
+
+    [Fact]
+    public void GetName_ReturnsAirQuality_WhenCategoryIsAirQuality()
+    {
+        // Arrange
+        SensorCategory category = SensorCategory.AirQuality;
+
+        // Act
+        string result = MqttTelemetryCategories.GetName(category);
+
+        // Assert
+        Assert.Equal("air-quality", result);
     }
 
     [Fact]

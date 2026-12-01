@@ -11,6 +11,10 @@ public static class MqttTelemetryCategories
     {
         switch (value)
         {
+            case "air-quality":
+                category = SensorCategory.AirQuality;
+                return true;
+            
             case "climate":
                 category = SensorCategory.Climate;
                 return true;
@@ -25,6 +29,7 @@ public static class MqttTelemetryCategories
         category switch
         {
             SensorCategory.Climate => "climate",
+            SensorCategory.AirQuality => "air-quality",
             _ => throw new ArgumentOutOfRangeException(
                 nameof(category),
                 category,

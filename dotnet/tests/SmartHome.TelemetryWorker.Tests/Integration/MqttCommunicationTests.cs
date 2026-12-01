@@ -32,21 +32,25 @@ public sealed class MqttCommunicationTests : IAsyncLifetime
 
     public async Task DisposeAsync() => await _broker.DisposeAsync();
 
-    [Fact]
-    public async Task PublishAsync_DeliversTelemetryToMatchingHandler()
+    [Theory]
+    [InlineData("air-quality", SensorCategory.AirQuality)]
+    [InlineData("climate", SensorCategory.Climate)]
+    public async Task PublishAsync_DeliversTelemetryToMatchingHandler(
+        string categoryName,
+        SensorCategory category)
     {
         // Arrange
         Guid deviceId = Guid.NewGuid();
         Guid sensorId = Guid.NewGuid();
         string topic =
-            $"smarthome/devices/{deviceId:D}/sensors/{sensorId:D}/telemetry/climate";
+            $"smarthome/devices/{deviceId:D}/sensors/{sensorId:D}/telemetry/{categoryName}";
         byte[] payload = Encoding.UTF8.GetBytes("""{"temperatureCelsius":21.5}""");
 
         TaskCompletionSource<(TelemetryTopic Topic, byte[] Payload)> received =
             new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         ITelemetryMessageHandler handler = Substitute.For<ITelemetryMessageHandler>();
-        handler.Category.Returns(SensorCategory.Climate);
+        handler.Category.Returns(category);
         handler.HandleAsync(
             Arg.Any<TelemetryTopic>(),
             Arg.Any<ReadOnlyMemory<byte>>(),
@@ -122,7 +126,7 @@ public sealed class MqttCommunicationTests : IAsyncLifetime
             new TelemetryTopic(
                 new DeviceId(deviceId),
                 new SensorId(sensorId),
-                SensorCategory.Climate
+                category
             ),
             actualTopic
         );

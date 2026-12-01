@@ -25,11 +25,16 @@ public class DependencyInjectionTests
         ServiceCollection services = new();
 
         services.AddApplication();
+
         services.AddSingleton(Substitute.For<ISensorReader>());
         services.AddSingleton(Substitute.For<IDeviceReader>());
         services.AddSingleton(Substitute.For<IDevicePresenceWriter>());
+
+        services.AddSingleton(Substitute.For<IAirQualityMeasurementReader>());
+        services.AddSingleton(Substitute.For<IAirQualityMeasurementWriter>());
         services.AddSingleton(Substitute.For<IClimateMeasurementReader>());
         services.AddSingleton(Substitute.For<IClimateMeasurementWriter>());
+        
         services.AddLogging();
         services.AddTelemetryWorker(CreateConfiguration());
 
@@ -61,15 +66,19 @@ public class DependencyInjectionTests
             scope1.ServiceProvider.GetRequiredService<MqttCertificateLoader>();
         MqttClientFactory clientFactory =
             scope1.ServiceProvider.GetRequiredService<MqttClientFactory>();
-        ITelemetryMessageHandler messageHandler =
-            scope1.ServiceProvider.GetRequiredService<ITelemetryMessageHandler>();
+        IEnumerable<ITelemetryMessageHandler> messageHandlers =
+            scope1.ServiceProvider.GetServices<ITelemetryMessageHandler>();
 
         // Assert
         IHostedService hostedService =
             Assert.Single(serviceProvider.GetServices<IHostedService>());
 
         Assert.IsType<TelemetrySubscriber>(subscriber);
-        Assert.IsType<ClimateMeasurementMessageHandler>(messageHandler);
+        Assert.Collection(
+            messageHandlers,
+            handler => Assert.IsType<AirQualityMeasurementMessageHandler>(handler),
+            handler => Assert.IsType<ClimateMeasurementMessageHandler>(handler)
+        );
         Assert.IsType<MqttHostedService>(hostedService);
 
         Assert.Same(
@@ -97,9 +106,10 @@ public class DependencyInjectionTests
             scope2.ServiceProvider.GetRequiredService<MqttClientFactory>()
         );
 
-        Assert.NotSame(
-            messageHandler,
-            scope2.ServiceProvider.GetRequiredService<ITelemetryMessageHandler>()
+        Assert.Collection(
+            scope2.ServiceProvider.GetServices<ITelemetryMessageHandler>(),
+            handler => Assert.NotSame(messageHandlers.First(), handler),
+            handler => Assert.NotSame(messageHandlers.Last(), handler)
         );
     }
 

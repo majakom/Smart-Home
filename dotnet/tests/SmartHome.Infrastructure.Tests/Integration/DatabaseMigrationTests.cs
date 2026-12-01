@@ -68,5 +68,6 @@ public class DatabaseMigrationTests : IAsyncLifetime
         Assert.Contains("devices", tables);
         Assert.Contains("sensors", tables);
         Assert.Contains("climate_measurements", tables);
+        Assert.Contains("air_quality_measurements", tables);
     }
 }

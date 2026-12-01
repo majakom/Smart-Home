@@ -51,6 +51,42 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                     b.ToTable("devices", (string)null);
                 });
 
+            modelBuilder.Entity("SmartHome.Domain.Measurements.AirQualityMeasurement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("MeasuredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("Pm10MicrogramsPerCubicMeter")
+                        .HasPrecision(5, 1)
+                        .HasColumnType("numeric(5,1)");
+
+                    b.Property<decimal?>("Pm25MicrogramsPerCubicMeter")
+                        .HasPrecision(5, 1)
+                        .HasColumnType("numeric(5,1)");
+
+                    b.Property<DateTime>("ReceivedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SensorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("SourceMessageId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SensorId", "MeasuredAtUtc");
+
+                    b.HasIndex("SensorId", "SourceMessageId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_air_quality_measurements_SensorId_SourceMessageId");
+
+                    b.ToTable("air_quality_measurements", (string)null);
+                });
+
             modelBuilder.Entity("SmartHome.Domain.Measurements.ClimateMeasurement", b =>
                 {
                     b.Property<Guid>("Id")
@@ -81,7 +117,8 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                     b.HasIndex("SensorId", "MeasuredAtUtc");
 
                     b.HasIndex("SensorId", "SourceMessageId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasDatabaseName("IX_climate_measurements_SensorId_SourceMessageId");
 
                     b.ToTable("climate_measurements", (string)null);
                 });
@@ -124,6 +161,15 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                     b.HasIndex("DeviceId");
 
                     b.ToTable("sensors", (string)null);
+                });
+
+            modelBuilder.Entity("SmartHome.Domain.Measurements.AirQualityMeasurement", b =>
+                {
+                    b.HasOne("SmartHome.Domain.Sensors.Sensor", null)
+                        .WithMany()
+                        .HasForeignKey("SensorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("SmartHome.Domain.Measurements.ClimateMeasurement", b =>
