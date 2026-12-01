@@ -218,6 +218,57 @@ public class GetSensorAirQualityMeasurementsTests : IClassFixture<ApiFactory>, I
     }
 
     [Fact]
+    public async Task GetSensorAirQualityMeasurements_ReturnsBadRequest_WhenSensorCategoryDoesNotMatch()
+    {
+        // Arrange
+        Sensor sensor = CreateSensor(SensorCategory.Climate);
+
+        DateTime fromUtc = new(2026, 11, 20, 10, 0, 0, DateTimeKind.Utc);
+        DateTime toUtc = new(2026, 11, 20, 12, 0, 0, DateTimeKind.Utc);
+
+        _sensorReader.GetByIdAsync(
+            sensor.Id,
+            Arg.Any<CancellationToken>()
+        ).Returns(Task.FromResult<Sensor?>(sensor));
+
+        // Act
+        using HttpResponseMessage response = await _client.GetAsync(
+            BuildUrl(sensor.Id.Value, fromUtc, toUtc)
+        );
+
+        // Assert
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(
+            "application/problem+json",
+            response.Content.Headers.ContentType?.MediaType
+        );
+
+        string content = await response.Content.ReadAsStringAsync();
+        using JsonDocument json = JsonDocument.Parse(content);
+
+        JsonElement errors = json.RootElement.GetProperty("errors");
+        JsonElement sensorIdErrors = errors.GetProperty("sensorId");
+
+        Assert.Equal(
+            "The sensor category does not match the requested measurement type.",
+            Assert.Single(sensorIdErrors.EnumerateArray()).GetString()
+        );
+
+        await _sensorReader.Received(1).GetByIdAsync(
+            sensor.Id,
+            Arg.Any<CancellationToken>()
+        );
+
+        await _measurementReader.DidNotReceive().GetBySensorIdAsync(
+            Arg.Any<SensorId>(),
+            Arg.Any<DateTime>(),
+            Arg.Any<DateTime>(),
+            Arg.Any<int>(),
+            Arg.Any<CancellationToken>()
+        );
+    }
+
+    [Fact]
     public async Task GetSensorAirQualityMeasurements_ReturnsBadRequest_WhenSensorIdIsInvalid()
     {
         // Arrange
@@ -427,11 +478,11 @@ public class GetSensorAirQualityMeasurementsTests : IClassFixture<ApiFactory>, I
         );
     }
 
-    private static Sensor CreateSensor()
+    private static Sensor CreateSensor(SensorCategory category = SensorCategory.AirQuality)
     {
         return new Sensor(
             DeviceId.New(),
-            SensorCategory.AirQuality,
+            category,
             "Sensor Name",
             "Sensor Model",
             "SN12345"

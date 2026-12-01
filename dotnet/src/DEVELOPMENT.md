@@ -17,7 +17,7 @@ Only create a migration when the persisted schema changes. The Domain, Applicati
 
 ## Add a new telemetry measurement flow
 
-For a new measurement category, implement the flow in each owning layer. For example, a new air-quality category would have its own Domain measurement, Application use case, persistence adapter, and MQTT handler.
+For a new measurement category, implement the flow in each owning layer. Each category has its own Domain measurement, Application use case, persistence adapter, and MQTT handler.
 
 1. **Add the Domain model** in `SmartHome.Domain`:  
    - Add the category to `Sensors/SensorCategory.cs`.  
