@@ -1,4 +1,5 @@
 using SmartHome.Api.Features.Sensors.Measurements.Climate;
+using SmartHome.Api.Features.Sensors.Measurements.AirQuality;
 
 namespace SmartHome.Api.Features.Sensors;
 
@@ -23,6 +24,7 @@ public static class SensorEndpoints
             .ProducesValidationProblem(StatusCodes.Status400BadRequest)
             .Produces(StatusCodes.Status404NotFound);
 
+        group.MapAirQualityEndpoints();
         group.MapClimateEndpoints();
 
         return endpoints;
