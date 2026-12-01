@@ -34,6 +34,7 @@ public static class DependencyInjection
 
         services.AddSingleton<TelemetryOutcomeLogger>();
 
+        services.AddScoped<ITelemetryMessageHandler, AirQualityMeasurementMessageHandler>();
         services.AddScoped<ITelemetryMessageHandler, ClimateMeasurementMessageHandler>();
 
         services.AddHostedService<MqttHostedService>();

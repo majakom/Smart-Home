@@ -36,13 +36,19 @@ public sealed class TelemetrySubscriber(
         if (!mqttClient.IsConnected)
             throw new InvalidOperationException("Cannot subscribe because the MQTT client is not connected.");
 
-        MqttTopicFilter topicFilter = new MqttTopicFilterBuilder()
+        MqttTopicFilter airQualityTopicFilter = new MqttTopicFilterBuilder()
+            .WithTopic(TelemetryTopicFilters.ForCategory(SensorCategory.AirQuality))
+            .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
+            .Build();
+
+        MqttTopicFilter climateTopicFilter = new MqttTopicFilterBuilder()
             .WithTopic(TelemetryTopicFilters.ForCategory(SensorCategory.Climate))
             .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
             .Build();
 
         MqttClientSubscribeOptions options = new MqttClientSubscribeOptionsBuilder()
-            .WithTopicFilter(topicFilter)
+            .WithTopicFilter(airQualityTopicFilter)
+            .WithTopicFilter(climateTopicFilter)
             .Build();
 
         await mqttClient.SubscribeAsync(options, cancellationToken);

@@ -19,6 +19,20 @@ public class TelemetryTopicFiltersTests
     }
 
     [Fact]
+    public void ForCategory_ReturnsAirQualityFilter_WhenCategoryIsAirQuality()
+    {
+        // Arrange
+        SensorCategory category = SensorCategory.AirQuality;
+        string expected = "smarthome/devices/+/sensors/+/telemetry/air-quality";
+
+        // Act
+        string result = TelemetryTopicFilters.ForCategory(category);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Fact]
     public void ForCategory_ReturnsClimateFilter_WhenCategoryIsClimate()
     {
         // Arrange

@@ -50,7 +50,7 @@ Retrieves a sensor by its ID.
 
 Records an air-quality reading received from a telemetry source.
 
-1. Validate the source message ID, device and sensor IDs, UTC timestamp, and PM2.5 and PM10 rangess (0.0–999.9 µg/m³).
+1. Validate the source message ID, device and sensor IDs, UTC timestamp, and PM2.5 and PM10 concentration values (0.0–999.9 µg/m³ when supplied).
 2. Verify that the sensor exists, belongs to the supplied device, both are enabled, and the sensor category is AirQuality.
 3. Create a Domain `AirQualityMeasurement`, timestamp it with the current receive time, and ask `IAirQualityMeasurementWriter` to store it.
 4. Mark the device as seen with the same receive timestamp, including when the measurement is a duplicate.
@@ -73,7 +73,7 @@ Retrieves air-quality measurements for one sensor within an inclusive UTC time r
 
 Records a climate reading received from a telemetry source.
 
-1. Validate the source message ID, device and sensor IDs, UTC timestamp, and relative humidity range (0–100%).
+1. Validate the source message ID, device and sensor IDs, and UTC timestamp. Temperature and relative humidity may be omitted; when supplied, relative humidity must be between 0 and 100%.
 2. Verify that the sensor exists, belongs to the supplied device, both are enabled, and the sensor category is Climate.
 3. Create a Domain `ClimateMeasurement`, timestamp it with the current receive time, and ask `IClimateMeasurementWriter` to store it.
 4. Mark the device as seen with the same receive timestamp, including when the measurement is a duplicate.

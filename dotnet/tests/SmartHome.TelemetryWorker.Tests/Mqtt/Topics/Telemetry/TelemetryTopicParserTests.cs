@@ -7,7 +7,32 @@ namespace SmartHome.TelemetryWorker.Tests.Mqtt.Topics.Telemetry;
 public class TelemetryTopicParserTests
 {
     [Fact]
-    public void TryParse_ReturnsTelemetryTopic_WhenTopicIsValid()
+    public void TryParse_ReturnsAirQualityTelemetryTopic_WhenTopicIsValid()
+    {
+        // Arrange
+        Guid deviceGuid = Guid.NewGuid();
+        Guid sensorGuid = Guid.NewGuid();
+        string topic =
+            $"smarthome/devices/{deviceGuid:D}/sensors/{sensorGuid:D}/telemetry/air-quality";
+
+        // Act
+        bool result = TelemetryTopicParser.TryParse(
+            topic,
+            out TelemetryTopic? telemetryTopic,
+            out TelemetryTopicParseFailure failure
+        );
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal(TelemetryTopicParseFailure.None, failure);
+        Assert.NotNull(telemetryTopic);
+        Assert.Equal(new DeviceId(deviceGuid), telemetryTopic.DeviceId);
+        Assert.Equal(new SensorId(sensorGuid), telemetryTopic.SensorId);
+        Assert.Equal(SensorCategory.AirQuality, telemetryTopic.Category);
+    }
+
+    [Fact]
+    public void TryParse_ReturnsClimateTelemetryTopic_WhenTopicIsValid()
     {
         // Arrange
         Guid deviceGuid = Guid.NewGuid();
@@ -137,9 +162,15 @@ public class TelemetryTopicParserTests
 
     [Theory]
     [InlineData("unknown")]
+    [InlineData("")]
+    [InlineData("Air-Quality")]
+    [InlineData("AIR-QUALITY")]
+    [InlineData("AIRQUALITY")]
+    [InlineData("airquality")]
+    [InlineData("airQuality")]
+    [InlineData("AirQuality")]
     [InlineData("Climate")]
     [InlineData("CLIMATE")]
-    [InlineData("")]
     public void TryParse_ReturnsUnsupportedCategory_WhenCategoryIsInvalid(
         string category)
     {

@@ -76,6 +76,82 @@ public class ClimateMeasurementMessageHandlerTests
     }
 
     [Fact]
+    public async Task HandleAsync_MapsMessageWithoutHumidity_WhenHumidityIsOmitted()
+    {
+        // Arrange
+        HandlerFixture fixture = new();
+        const string payload =
+            """{"sourceMessageId":42,"measuredAtUtc":"2026-06-06T12:00:00Z","temperatureCelsius":21.5}""";
+
+        // Act
+        await fixture.Handler.HandleAsync(
+            fixture.Topic,
+            Encoding.UTF8.GetBytes(payload),
+            CancellationToken.None
+        );
+
+        // Assert
+        await fixture.Writer.Received(1).TryAddAsync(
+            Arg.Any<ClimateMeasurement>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        await fixture.PresenceWriter.Received(1).MarkAsSeenAsync(
+            fixture.Device.Id,
+            Arg.Any<DateTime>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        ClimateMeasurement measurement = Assert.IsType<ClimateMeasurement>(fixture.WrittenMeasurement);
+        Assert.Equal(21.5m, measurement.TemperatureCelsius);
+        Assert.Null(measurement.RelativeHumidityPercent);
+
+        RecordedLog outcomeLog = Assert.Single(fixture.OutcomeLogger.Entries);
+        Assert.Equal(LogLevel.Information, outcomeLog.Level);
+        Assert.Contains("Recorded", outcomeLog.Message);
+        Assert.Contains("Climate", outcomeLog.Message);
+        Assert.Contains(fixture.Sensor.Id.ToString(), outcomeLog.Message);
+    }
+
+    [Fact]
+    public async Task HandleAsync_MapsMessageWithoutTemperature_WhenTemperatureIsOmitted()
+    {
+        // Arrange
+        HandlerFixture fixture = new();
+        const string payload =
+            """{"sourceMessageId":42,"measuredAtUtc":"2026-06-06T12:00:00Z","relativeHumidityPercent":48.25}""";
+
+        // Act
+        await fixture.Handler.HandleAsync(
+            fixture.Topic,
+            Encoding.UTF8.GetBytes(payload),
+            CancellationToken.None
+        );
+
+        // Assert
+        await fixture.Writer.Received(1).TryAddAsync(
+            Arg.Any<ClimateMeasurement>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        await fixture.PresenceWriter.Received(1).MarkAsSeenAsync(
+            fixture.Device.Id,
+            Arg.Any<DateTime>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        ClimateMeasurement measurement = Assert.IsType<ClimateMeasurement>(fixture.WrittenMeasurement);
+        Assert.Null(measurement.TemperatureCelsius);
+        Assert.Equal(48.25m, measurement.RelativeHumidityPercent);
+
+        RecordedLog outcomeLog = Assert.Single(fixture.OutcomeLogger.Entries);
+        Assert.Equal(LogLevel.Information, outcomeLog.Level);
+        Assert.Contains("Recorded", outcomeLog.Message);
+        Assert.Contains("Climate", outcomeLog.Message);
+        Assert.Contains(fixture.Sensor.Id.ToString(), outcomeLog.Message);
+    }
+
+    [Fact]
     public async Task HandleAsync_LogsDuplicateOutcome_WhenMeasurementAlreadyExists()
     {
         // Arrange
@@ -195,13 +271,13 @@ public class ClimateMeasurementMessageHandlerTests
     }
 
     [Fact]
-    public async Task HandleAsync_DoesNotWriteMeasurement_WhenRequiredPropertyIsMissing()
+    public async Task HandleAsync_DoesNotWriteMeasurement_WhenSourceMessageIdIsMissing()
     {
         // Arrange
         HandlerFixture fixture = new();
 
         const string payload =
-            """{"sourceMessageId":42,"measuredAtUtc":"2026-06-06T12:00:00Z","relativeHumidityPercent":48.25}""";
+            """{"measuredAtUtc":"2026-06-06T12:00:00Z","temperatureCelsius":21.5,"relativeHumidityPercent":48.25}""";
 
         // Act
         await fixture.Handler.HandleAsync(

@@ -11,8 +11,8 @@ public sealed class ClimateMeasurementMessage
     public required DateTimeOffset MeasuredAtUtc { get; init; }
 
     [JsonPropertyName("temperatureCelsius")]
-    public required decimal? TemperatureCelsius { get; init; }
+    public decimal? TemperatureCelsius { get; init; }
 
     [JsonPropertyName("relativeHumidityPercent")]
-    public required decimal? RelativeHumidityPercent { get; init; }
+    public decimal? RelativeHumidityPercent { get; init; }
 }

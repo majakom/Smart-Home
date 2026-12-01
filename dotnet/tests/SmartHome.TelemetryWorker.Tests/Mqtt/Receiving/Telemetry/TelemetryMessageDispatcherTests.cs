@@ -13,7 +13,65 @@ namespace SmartHome.TelemetryWorker.Tests.Mqtt.Receiving.Telemetry;
 public class TelemetryMessageDispatcherTests
 {
     [Fact]
-    public async Task DispatchAsync_InvokesMatchingHandlerWithParsedTopicAndPayload()
+    public async Task DispatchAsync_InvokesAirQualityHandler_WhenTopicCategoryIsAirQuality()
+    {
+        // Arrange
+        Guid deviceGuid = Guid.NewGuid();
+        Guid sensorGuid = Guid.NewGuid();
+        string topic =
+            $"smarthome/devices/{deviceGuid:D}/sensors/{sensorGuid:D}/telemetry/air-quality";
+        
+        TelemetryTopic expectedTopic = new(
+            new DeviceId(deviceGuid),
+            new SensorId(sensorGuid),
+            SensorCategory.AirQuality
+        );
+
+        ReadOnlyMemory<byte> payload = Encoding.UTF8.GetBytes(
+            """{"sourceMessageId":42,"pm25MicrogramsPerCubicMeter":12.3,"pm10MicrogramsPerCubicMeter":24.6}"""
+        );
+
+        ITelemetryMessageHandler airQualityHandler = Substitute.For<ITelemetryMessageHandler>();
+        airQualityHandler.Category.Returns(SensorCategory.AirQuality);
+
+        ITelemetryMessageHandler climateHandler = Substitute.For<ITelemetryMessageHandler>();
+        climateHandler.Category.Returns(SensorCategory.Climate);
+
+        using ServiceProvider serviceProvider = CreateServiceProvider(airQualityHandler, climateHandler);
+
+        RecordingLogger<TelemetryMessageDispatcher> logger = new();
+        TelemetryMessageDispatcher dispatcher = new(
+            serviceProvider.GetRequiredService<IServiceScopeFactory>(),
+            logger
+        );
+
+        using CancellationTokenSource cancellationSource = new();
+
+        // Act
+        await dispatcher.DispatchAsync(
+            topic,
+            payload,
+            cancellationSource.Token
+        );
+
+        // Assert
+        await airQualityHandler.Received(1).HandleAsync(
+            expectedTopic,
+            payload,
+            cancellationSource.Token
+        );
+
+        await climateHandler.DidNotReceive().HandleAsync(
+            Arg.Any<TelemetryTopic>(),
+            Arg.Any<ReadOnlyMemory<byte>>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        Assert.Empty(logger.Entries);
+    }
+
+    [Fact]
+    public async Task DispatchAsync_InvokesClimateHandler_WhenTopicCategoryIsClimate()
     {
         // Arrange
         Guid deviceGuid = Guid.NewGuid();

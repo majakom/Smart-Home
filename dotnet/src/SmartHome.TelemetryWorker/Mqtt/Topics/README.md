@@ -12,6 +12,27 @@ IDs must be non-empty GUIDs in `D` format. Category names are explicit MQTT wire
 
 ## Supported categories
 
+### Air quality
+
+**Topic:**
+
+```text
+smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/air-quality
+```
+
+`air-quality` maps to `SensorCategory.AirQuality`. The worker deserializes this payload and passes it with the parsed device and sensor IDs to the Application air-quality measurement use case:
+
+```json
+{
+  "sourceMessageId": 42,
+  "measuredAtUtc": "2026-06-06T12:00:00Z",
+  "pm25MicrogramsPerCubicMeter": 12.3,
+  "pm10MicrogramsPerCubicMeter": 24.6
+}
+```
+
+The PM2.5 and PM10 values are optional and, when supplied, must be between 0.0 and 999.9 µg/m³.
+
 ### Climate
 
 **Topic:**
@@ -20,6 +41,17 @@ IDs must be non-empty GUIDs in `D` format. Category names are explicit MQTT wire
 smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/climate
 ```
 
-`climate` maps to `SensorCategory.Climate`. The worker deserializes the payload and passes it with the parsed device and sensor IDs to the Application climate-measurement use case.
+`climate` maps to `SensorCategory.Climate`. The worker deserializes this payload and passes it with the parsed device and sensor IDs to the Application climate-measurement use case:
 
-When another category is implemented, add a matching subsection here with its topic, Domain category, and handler behavior. Update `MqttTelemetryCategories` and the topic filters/parser to support its explicit wire name.
+```json
+{
+  "sourceMessageId": 42,
+  "measuredAtUtc": "2026-06-06T12:00:00Z",
+  "temperatureCelsius": 21.5,
+  "relativeHumidityPercent": 40
+}
+```
+
+The temperature and humidity values are optional and, when supplied, humidity must be between 0 and 100%.
+
+For each new category, add a matching subsection here with its topic, Domain category, and handler behavior. Update `MqttTelemetryCategories` and the topic filters/parser to support its explicit wire name.
