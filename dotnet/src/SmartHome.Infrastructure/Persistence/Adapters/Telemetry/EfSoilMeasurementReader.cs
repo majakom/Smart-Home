@@ -29,8 +29,8 @@ public class EfSoilMeasurementReader : ISoilMeasurementReader
                 measurement.MeasuredAtUtc >= fromUtc &&
                 measurement.MeasuredAtUtc <= toUtc
             )
-            .OrderBy(measurement => measurement.MeasuredAtUtc)
-            .ThenBy(measurement => measurement.Id)
+            .OrderByDescending(measurement => measurement.MeasuredAtUtc)
+            .ThenByDescending(measurement => measurement.Id)
             .Take(limit)
             .ToListAsync(cancellationToken);
     }

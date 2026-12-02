@@ -64,7 +64,7 @@ Retrieves air-quality measurements for one sensor within an inclusive UTC time r
 
 1. Validate the UTC time range and the requested limit (default 100, maximum 500).
 2. Verify that the sensor ID is valid, the sensor exists, and it measures air-quality data.
-3. Ask `IAirQualityMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+3. Ask `IAirQualityMeasurementReader` to retrieve the latest measurements in the range, ordered by measurement time descending and then ID descending, up to the requested count.
 4. Return the measurements or a query failure reason.
 
 ### Record climate measurement
@@ -87,7 +87,7 @@ Retrieves climate measurements for one sensor within an inclusive UTC time range
 
 1. Validate the UTC time range and the requested limit (default 100, maximum 500).
 2. Verify that the sensor ID is valid, the sensor exists, and it measures climate data.
-3. Ask `IClimateMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+3. Ask `IClimateMeasurementReader` to retrieve the latest measurements in the range, ordered by measurement time descending and then ID descending, up to the requested count.
 4. Return the measurements or a query failure reason.
 
 ### Record light measurement
@@ -110,7 +110,7 @@ Retrieves light measurements for one sensor within an inclusive UTC time range.
 
 1. Validate the UTC time range and the requested limit (default 100, maximum 500).
 2. Verify that the sensor ID is valid, the sensor exists, and it measures light data.
-3. Ask `ILightMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+3. Ask `ILightMeasurementReader` to retrieve the latest measurements in the range, ordered by measurement time descending and then ID descending, up to the requested count.
 4. Return the measurements or a query failure reason.
 
 ### Record soil measurement
@@ -133,7 +133,7 @@ Retrieves soil measurements for one sensor within an inclusive UTC time range.
 
 1. Validate the UTC time range and the requested limit (default 100, maximum 500).
 2. Verify that the sensor ID is valid, the sensor exists, and it measures soil data.
-3. Ask `ISoilMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+3. Ask `ISoilMeasurementReader` to retrieve the latest measurements in the range, ordered by measurement time descending and then ID descending, up to the requested count.
 4. Return the measurements or a query failure reason.
 
 Shared telemetry checks and outcome types are in `Telemetry/Shared/Validation/` and `Telemetry/Shared/Results/`. Add future telemetry workflow descriptions under this section.
