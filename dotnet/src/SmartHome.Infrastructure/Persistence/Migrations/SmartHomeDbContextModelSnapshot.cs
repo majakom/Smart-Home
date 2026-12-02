@@ -155,6 +155,42 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                     b.ToTable("light_measurements", (string)null);
                 });
 
+            modelBuilder.Entity("SmartHome.Domain.Measurements.SoilMeasurement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("MeasuredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("MoisturePercent")
+                        .HasPrecision(5, 2)
+                        .HasColumnType("numeric(5,2)");
+
+                    b.Property<DateTime>("ReceivedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SensorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("SourceMessageId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal?>("TemperatureCelsius")
+                        .HasPrecision(6, 2)
+                        .HasColumnType("numeric(6,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SensorId", "MeasuredAtUtc");
+
+                    b.HasIndex("SensorId", "SourceMessageId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_soil_measurements_SensorId_SourceMessageId");
+
+                    b.ToTable("soil_measurements", (string)null);
+                });
+
             modelBuilder.Entity("SmartHome.Domain.Sensors.Sensor", b =>
                 {
                     b.Property<Guid>("Id")
@@ -214,6 +250,15 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("SmartHome.Domain.Measurements.LightMeasurement", b =>
+                {
+                    b.HasOne("SmartHome.Domain.Sensors.Sensor", null)
+                        .WithMany()
+                        .HasForeignKey("SensorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SmartHome.Domain.Measurements.SoilMeasurement", b =>
                 {
                     b.HasOne("SmartHome.Domain.Sensors.Sensor", null)
                         .WithMany()

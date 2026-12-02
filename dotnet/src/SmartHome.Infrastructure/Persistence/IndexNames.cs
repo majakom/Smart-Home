@@ -8,4 +8,6 @@ internal static class IndexNames
         "IX_climate_measurements_SensorId_SourceMessageId";
     public const string LightMeasurementSensorSourceMessage =
         "IX_light_measurements_SensorId_SourceMessageId";
+    public const string SoilMeasurementSensorSourceMessage =
+        "IX_soil_measurements_SensorId_SourceMessageId";
 }
