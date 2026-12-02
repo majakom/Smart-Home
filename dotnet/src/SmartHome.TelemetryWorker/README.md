@@ -63,7 +63,7 @@ The flow has two parts: the hosted service connects and subscribes to MQTT, then
 
 1. `HostedServices/MqttHostedService.cs` loads the TLS certificates, creates the MQTT client, and registers message handlers through `MqttMessageProcessor` before connecting to the broker.
 2. After connecting, it calls `MqttMessageProcessor.SubscribeAsync`.
-3. `Mqtt/Receiving/MqttMessageProcessor.cs` asks each registered `IMqttMessageSubscriber` to subscribe. `Mqtt/Receiving/Telemetry/TelemetrySubscriber.cs` subscribes to the telemetry topic filters for air-quality, climate, and light messages.
+3. `Mqtt/Receiving/MqttMessageProcessor.cs` asks each registered `IMqttMessageSubscriber` to subscribe. `Mqtt/Receiving/Telemetry/TelemetrySubscriber.cs` subscribes to the telemetry topic filters for air-quality, climate, light, and soil messages.
 4. If the connection or subscription fails, `MqttHostedService` waits for the configured reconnect delay and tries again.
 
 ### Handle a message
@@ -74,4 +74,4 @@ The flow has two parts: the hosted service connects and subscribes to MQTT, then
 4. The handler calls the matching Application use case, such as `RecordLightMeasurementUseCase.ExecuteAsync`. The use case performs request and telemetry-source validation, creates the Domain measurement, and uses Application abstractions to save it. Business validation and persistence do not belong in the MQTT handler.
 5. The handler logs whether the use case recorded, rejected, or identified the message as a duplicate.
 
-The same routing pattern is used for air-quality and climate measurements. Their topic names and payload fields are listed in the [MQTT Topics guide](Mqtt/Topics/README.md).
+The same routing pattern is used for all supported measurement categories. Their topic names and payload fields are listed in the [MQTT Topics guide](Mqtt/Topics/README.md).

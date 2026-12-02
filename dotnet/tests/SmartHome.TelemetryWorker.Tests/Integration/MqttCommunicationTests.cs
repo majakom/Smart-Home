@@ -36,6 +36,7 @@ public sealed class MqttCommunicationTests : IAsyncLifetime
     [InlineData("air-quality", SensorCategory.AirQuality)]
     [InlineData("climate", SensorCategory.Climate)]
     [InlineData("light", SensorCategory.Light)]
+    [InlineData("soil", SensorCategory.Soil)]
     public async Task PublishAsync_DeliversTelemetryToMatchingHandler(
         string categoryName,
         SensorCategory category)

@@ -160,6 +160,17 @@ public class TelemetrySubscriberTests
                     MqttQualityOfServiceLevel.AtLeastOnce,
                     topicFilter.QualityOfServiceLevel
                 );
+            },
+            topicFilter =>
+            {
+                Assert.Equal(
+                    TelemetryTopicFilters.ForCategory(SensorCategory.Soil),
+                    topicFilter.Topic
+                );
+                Assert.Equal(
+                    MqttQualityOfServiceLevel.AtLeastOnce,
+                    topicFilter.QualityOfServiceLevel
+                );
             }
         );
     }

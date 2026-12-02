@@ -45,3 +45,7 @@ Accept: application/json
 ### Get light measurements for a sensor
 GET {{SmartHomeApi_HostAddress}}/api/sensors/{{sensorId}}/measurements/light?fromUtc=2026-01-01T00:00:01Z&toUtc=2026-12-31T23:59:59Z&limit=200
 Accept: application/json
+
+### Get soil measurements for a sensor
+GET {{SmartHomeApi_HostAddress}}/api/sensors/{{sensorId}}/measurements/soil?fromUtc=2026-01-01T00:00:01Z&toUtc=2026-12-31T23:59:59Z&limit=200
+Accept: application/json

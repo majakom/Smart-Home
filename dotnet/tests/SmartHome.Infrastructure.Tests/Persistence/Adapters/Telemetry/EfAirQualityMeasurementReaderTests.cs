@@ -83,8 +83,8 @@ public class EfAirQualityMeasurementReaderTests : IAsyncLifetime
         // Assert
         Assert.Equal(2, result.Count);
 
-        Assert.Equal(firstMeasurement.Id, result[0].Id);
-        Assert.Equal(secondMeasurement.Id, result[1].Id);
+        Assert.Equal(secondMeasurement.Id, result[0].Id);
+        Assert.Equal(firstMeasurement.Id, result[1].Id);
 
         Assert.All(
             result,
@@ -135,7 +135,7 @@ public class EfAirQualityMeasurementReaderTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task GetBySensorIdAsync_ReturnsEarliestMeasurementsUpToLimit()
+    public async Task GetBySensorIdAsync_ReturnsLatestMeasurementsUpToLimit()
     {
         // Arrange
         Device device = new("Device Name", "Device Model");
@@ -175,12 +175,12 @@ public class EfAirQualityMeasurementReaderTests : IAsyncLifetime
 
         // Assert
         Assert.Equal(limit, result.Count);
-        Assert.Equal(earliestMeasurement.Id, result[0].Id);
+        Assert.Equal(latestMeasurement.Id, result[0].Id);
         Assert.Equal(middleMeasurement.Id, result[1].Id);
     }
 
     [Fact]
-    public async Task GetBySensorIdAsync_OrdersByMeasuredAtUtcThenId()
+    public async Task GetBySensorIdAsync_OrdersByMeasuredAtUtcDescendingThenIdDescending()
     {
         // Arrange
         Device device = new("Device Name", "Device Model");
@@ -198,19 +198,19 @@ public class EfAirQualityMeasurementReaderTests : IAsyncLifetime
             new SourceMessageId(3), sensor.Id, sameMeasuredAtUtc, fromUtc.AddMinutes(12), 21m, 41m);
 
         AirQualityMeasurement[] expectedOrder =
-        [firstAtSameTime, secondAtSameTime, laterMeasurement];
+        [laterMeasurement, firstAtSameTime, secondAtSameTime];
 
         Array.Sort(
             expectedOrder,
             (left, right) =>
             {
-                int timestampComparison = left.MeasuredAtUtc.CompareTo(right.MeasuredAtUtc);
+                int timestampComparison = right.MeasuredAtUtc.CompareTo(left.MeasuredAtUtc);
 
                 return timestampComparison != 0
                     ? timestampComparison
                     : StringComparer.Ordinal.Compare(
-                        left.Id.Value.ToString("N"),
-                        right.Id.Value.ToString("N")
+                        right.Id.Value.ToString("N"),
+                        left.Id.Value.ToString("N")
                     );
             }
         );
@@ -394,8 +394,8 @@ public class EfAirQualityMeasurementReaderTests : IAsyncLifetime
         // Assert
         Assert.Equal(2, result.Count);
 
-        Assert.Equal(atStart.Id, result[0].Id);
-        Assert.Equal(atEnd.Id, result[1].Id);
+        Assert.Equal(atEnd.Id, result[0].Id);
+        Assert.Equal(atStart.Id, result[1].Id);
 
         Assert.DoesNotContain(
             result,

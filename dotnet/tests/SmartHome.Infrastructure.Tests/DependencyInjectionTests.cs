@@ -65,6 +65,12 @@ public class DependencyInjectionTests
         ILightMeasurementWriter lightMeasurementWriter =
             scope1.ServiceProvider.GetRequiredService<ILightMeasurementWriter>();
 
+        ISoilMeasurementReader soilMeasurementReader =
+            scope1.ServiceProvider.GetRequiredService<ISoilMeasurementReader>();
+
+        ISoilMeasurementWriter soilMeasurementWriter =
+            scope1.ServiceProvider.GetRequiredService<ISoilMeasurementWriter>();
+
         // Assert
         Assert.IsType<EfDevicePresenceWriter>(devicePresenceWriter);
         Assert.IsType<EfDeviceReader>(deviceReader);
@@ -79,6 +85,9 @@ public class DependencyInjectionTests
 
         Assert.IsType<EfLightMeasurementReader>(lightMeasurementReader);
         Assert.IsType<EfLightMeasurementWriter>(lightMeasurementWriter);
+
+        Assert.IsType<EfSoilMeasurementReader>(soilMeasurementReader);
+        Assert.IsType<EfSoilMeasurementWriter>(soilMeasurementWriter);
 
         Assert.Same(
             dbContext,
@@ -130,6 +139,16 @@ public class DependencyInjectionTests
             scope1.ServiceProvider.GetRequiredService<ILightMeasurementWriter>()
         );
 
+        Assert.Same(
+            soilMeasurementReader,
+            scope1.ServiceProvider.GetRequiredService<ISoilMeasurementReader>()
+        );
+
+        Assert.Same(
+            soilMeasurementWriter,
+            scope1.ServiceProvider.GetRequiredService<ISoilMeasurementWriter>()
+        );
+
         Assert.NotSame(
             dbContext,
             scope2.ServiceProvider.GetRequiredService<SmartHomeDbContext>()
@@ -178,6 +197,16 @@ public class DependencyInjectionTests
         Assert.NotSame(
             lightMeasurementWriter,
             scope2.ServiceProvider.GetRequiredService<ILightMeasurementWriter>()
+        );
+
+        Assert.NotSame(
+            soilMeasurementReader,
+            scope2.ServiceProvider.GetRequiredService<ISoilMeasurementReader>()
+        );
+
+        Assert.NotSame(
+            soilMeasurementWriter,
+            scope2.ServiceProvider.GetRequiredService<ISoilMeasurementWriter>()
         );
     }
 

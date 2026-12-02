@@ -8,7 +8,7 @@ Contains business entities, value objects, and rules. It has no project or third
 SmartHome.Domain/
 ├── Devices/       # Device identity and enabled state
 ├── Sensors/       # Sensor category, identity, and device association
-├── Measurements/  # Climate, air-quality, and light readings and source message identifiers
+├── Measurements/  # Climate, air-quality, light, and soil readings and source message identifiers
 └── Shared/        # Value objects shared across domain concepts
 ```
 
