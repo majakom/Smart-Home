@@ -1,6 +1,7 @@
 using SmartHome.Api.Features.Sensors.Measurements.AirQuality;
 using SmartHome.Api.Features.Sensors.Measurements.Climate;
 using SmartHome.Api.Features.Sensors.Measurements.Light;
+using SmartHome.Api.Features.Sensors.Measurements.Soil;
 
 namespace SmartHome.Api.Features.Sensors;
 
@@ -28,6 +29,7 @@ public static class SensorEndpoints
         group.MapAirQualityEndpoints();
         group.MapClimateEndpoints();
         group.MapLightEndpoints();
+        group.MapSoilEndpoints();
 
         return endpoints;
     }
