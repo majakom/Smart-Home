@@ -51,10 +51,16 @@ public sealed class TelemetrySubscriber(
             .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
             .Build();
 
+        MqttTopicFilter soilTopicFilter = new MqttTopicFilterBuilder()
+            .WithTopic(TelemetryTopicFilters.ForCategory(SensorCategory.Soil))
+            .WithQualityOfServiceLevel(MqttQualityOfServiceLevel.AtLeastOnce)
+            .Build();
+
         MqttClientSubscribeOptions options = new MqttClientSubscribeOptionsBuilder()
             .WithTopicFilter(airQualityTopicFilter)
             .WithTopicFilter(climateTopicFilter)
             .WithTopicFilter(lightTopicFilter)
+            .WithTopicFilter(soilTopicFilter)
             .Build();
 
         await mqttClient.SubscribeAsync(options, cancellationToken);

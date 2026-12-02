@@ -61,6 +61,20 @@ public class TelemetryTopicFiltersTests
     }
 
     [Fact]
+    public void ForCategory_ReturnsSoilFilter_WhenCategoryIsSoil()
+    {
+        // Arrange
+        SensorCategory category = SensorCategory.Soil;
+        string expected = "smarthome/devices/+/sensors/+/telemetry/soil";
+
+        // Act
+        string result = TelemetryTopicFilters.ForCategory(category);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Fact]
     public void ForCategory_ThrowsArgumentOutOfRangeException_WhenCategoryIsUnsupported()
     {
         // Arrange

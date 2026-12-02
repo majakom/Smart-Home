@@ -190,6 +190,65 @@ public class TelemetryMessageDispatcherTests
     }
 
     [Fact]
+    public async Task DispatchAsync_InvokesSoilHandler_WhenTopicCategoryIsSoil()
+    {
+        // Arrange
+        Guid deviceGuid = Guid.NewGuid();
+        Guid sensorGuid = Guid.NewGuid();
+
+        string topic =
+            $"smarthome/devices/{deviceGuid:D}/sensors/{sensorGuid:D}/telemetry/soil";
+
+        TelemetryTopic expectedTopic = new(
+            new DeviceId(deviceGuid),
+            new SensorId(sensorGuid),
+            SensorCategory.Soil
+        );
+
+        ReadOnlyMemory<byte> payload = Encoding.UTF8.GetBytes(
+            """{"sourceMessageId":42,"temperatureCelsius":21.5,"moisturePercent":48.25}"""
+        );
+
+        ITelemetryMessageHandler soilHandler = Substitute.For<ITelemetryMessageHandler>();
+        soilHandler.Category.Returns(SensorCategory.Soil);
+
+        ITelemetryMessageHandler otherHandler = Substitute.For<ITelemetryMessageHandler>();
+        otherHandler.Category.Returns(SensorCategory.Climate);
+
+        using ServiceProvider serviceProvider = CreateServiceProvider(soilHandler, otherHandler);
+
+        RecordingLogger<TelemetryMessageDispatcher> logger = new();
+        TelemetryMessageDispatcher dispatcher = new(
+            serviceProvider.GetRequiredService<IServiceScopeFactory>(),
+            logger
+        );
+
+        using CancellationTokenSource cancellationSource = new();
+
+        // Act
+        await dispatcher.DispatchAsync(
+            topic,
+            payload,
+            cancellationSource.Token
+        );
+
+        // Assert
+        await soilHandler.Received(1).HandleAsync(
+            expectedTopic,
+            payload,
+            cancellationSource.Token
+        );
+
+        await otherHandler.DidNotReceive().HandleAsync(
+            Arg.Any<TelemetryTopic>(),
+            Arg.Any<ReadOnlyMemory<byte>>(),
+            Arg.Any<CancellationToken>()
+        );
+
+        Assert.Empty(logger.Entries);
+    }
+
+    [Fact]
     public async Task DispatchAsync_DoesNotInvokeHandler_WhenTopicIsInvalid()
     {
         // Arrange
