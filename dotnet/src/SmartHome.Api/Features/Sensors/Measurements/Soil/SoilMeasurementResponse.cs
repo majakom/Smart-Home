@@ -6,6 +6,6 @@ public sealed record SoilMeasurementResponse(
     Guid SensorId,
     DateTime MeasuredAtUtc,
     DateTime ReceivedAtUtc,
-    decimal? temperatureCelsius,
-    decimal? moisturePercent
+    decimal? TemperatureCelsius,
+    decimal? MoisturePercent
 );

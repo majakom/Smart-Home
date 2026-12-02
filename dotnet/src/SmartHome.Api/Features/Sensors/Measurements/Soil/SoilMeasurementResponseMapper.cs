@@ -1,10 +1,10 @@
-using SmartHome.Api.Features.Sensors.Measurements.Soil;
+using SmartHome.Domain.Measurements;
 
-namespace SmartHome.Api.Features.Sensors.Measurements.Shared;
+namespace SmartHome.Api.Features.Sensors.Measurements.Soil;
 
 public static class SoilMeasurementResponseMapper
 {
-    public static SoilMeasurementResponse Map(Domain.Measurements.SoilMeasurement measurement)
+    public static SoilMeasurementResponse Map(SoilMeasurement measurement)
     {
         return new SoilMeasurementResponse(
             measurement.Id.Value,
