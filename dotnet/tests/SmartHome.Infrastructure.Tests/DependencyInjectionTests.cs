@@ -59,6 +59,12 @@ public class DependencyInjectionTests
         IClimateMeasurementWriter climateMeasurementWriter =
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>();
 
+        ILightMeasurementReader lightMeasurementReader =
+            scope1.ServiceProvider.GetRequiredService<ILightMeasurementReader>();
+
+        ILightMeasurementWriter lightMeasurementWriter =
+            scope1.ServiceProvider.GetRequiredService<ILightMeasurementWriter>();
+
         // Assert
         Assert.IsType<EfDevicePresenceWriter>(devicePresenceWriter);
         Assert.IsType<EfDeviceReader>(deviceReader);
@@ -70,6 +76,9 @@ public class DependencyInjectionTests
 
         Assert.IsType<EfClimateMeasurementReader>(climateMeasurementReader);
         Assert.IsType<EfClimateMeasurementWriter>(climateMeasurementWriter);
+
+        Assert.IsType<EfLightMeasurementReader>(lightMeasurementReader);
+        Assert.IsType<EfLightMeasurementWriter>(lightMeasurementWriter);
 
         Assert.Same(
             dbContext,
@@ -111,6 +120,16 @@ public class DependencyInjectionTests
             scope1.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>()
         );
 
+        Assert.Same(
+            lightMeasurementReader,
+            scope1.ServiceProvider.GetRequiredService<ILightMeasurementReader>()
+        );
+
+        Assert.Same(
+            lightMeasurementWriter,
+            scope1.ServiceProvider.GetRequiredService<ILightMeasurementWriter>()
+        );
+
         Assert.NotSame(
             dbContext,
             scope2.ServiceProvider.GetRequiredService<SmartHomeDbContext>()
@@ -149,6 +168,16 @@ public class DependencyInjectionTests
         Assert.NotSame(
             climateMeasurementWriter,
             scope2.ServiceProvider.GetRequiredService<IClimateMeasurementWriter>()
+        );
+
+        Assert.NotSame(
+            lightMeasurementReader,
+            scope2.ServiceProvider.GetRequiredService<ILightMeasurementReader>()
+        );
+
+        Assert.NotSame(
+            lightMeasurementWriter,
+            scope2.ServiceProvider.GetRequiredService<ILightMeasurementWriter>()
         );
     }
 

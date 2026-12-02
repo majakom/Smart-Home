@@ -90,4 +90,27 @@ Retrieves climate measurements for one sensor within an inclusive UTC time range
 3. Ask `IClimateMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
 4. Return the measurements or a query failure reason.
 
+### Record light measurement
+
+**Location:** `Telemetry/RecordLightMeasurement/`
+
+Records a light reading received from a telemetry source.
+
+1. Validate the source message ID, device and sensor IDs, UTC timestamp, and illuminance (0–120,000 lux when supplied).
+2. Verify that the sensor exists, belongs to the supplied device, both are enabled, and the sensor category is Light.
+3. Create a Domain `LightMeasurement`, timestamp it with the current receive time, and ask `ILightMeasurementWriter` to store it.
+4. Mark the device as seen with the same receive timestamp, including when the measurement is a duplicate.
+5. Return `Recorded` with the measurement ID, `Duplicate`, or `Rejected` with a rejection reason.
+
+### Get light measurements for a sensor
+
+**Location:** `Telemetry/GetSensorLightMeasurements/`
+
+Retrieves light measurements for one sensor within an inclusive UTC time range.
+
+1. Validate the UTC time range and the requested limit (default 100, maximum 500).
+2. Verify that the sensor ID is valid, the sensor exists, and it measures light data.
+3. Ask `ILightMeasurementReader` to retrieve measurements in the range, ordered by measurement time and then ID, and limited to the requested count.
+4. Return the measurements or a query failure reason.
+
 Shared telemetry checks and outcome types are in `Telemetry/Shared/Validation/` and `Telemetry/Shared/Results/`. Add future telemetry workflow descriptions under this section.

@@ -39,6 +39,23 @@ public sealed class MqttTelemetryCategoriesTests
         Assert.Equal(SensorCategory.Climate, category);
     }
 
+    [Fact]
+    public void TryParse_ReturnsTrue_WhenValueIsLight()
+    {
+        // Arrange
+        string value = "light";
+
+        // Act
+        bool result = MqttTelemetryCategories.TryParse(
+            value,
+            out SensorCategory category
+        );
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal(SensorCategory.Light, category);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("unknown")]
@@ -51,6 +68,8 @@ public sealed class MqttTelemetryCategoriesTests
     [InlineData("AirQuality")]
     [InlineData("Climate")]
     [InlineData("CLIMATE")]
+    [InlineData("Light")]
+    [InlineData("LIGHT")]
     public void TryParse_ReturnsFalse_WhenCategoryIsUnsupported(string? value)
     {
         // Act
@@ -88,6 +107,19 @@ public sealed class MqttTelemetryCategoriesTests
 
         // Assert
         Assert.Equal("air-quality", result);
+    }
+
+    [Fact]
+    public void GetName_ReturnsLight_WhenCategoryIsLight()
+    {
+        // Arrange
+        SensorCategory category = SensorCategory.Light;
+
+        // Act
+        string result = MqttTelemetryCategories.GetName(category);
+
+        // Assert
+        Assert.Equal("light", result);
     }
 
     [Fact]

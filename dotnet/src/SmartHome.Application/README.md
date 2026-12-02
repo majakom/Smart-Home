@@ -20,8 +20,10 @@ SmartHome.Application/
 │   └── Telemetry/
 │       ├── GetSensorAirQualityMeasurements/ # Query air-quality measurements for a sensor
 │       ├── GetSensorClimateMeasurements/    # Query climate measurements for a sensor
+│       ├── GetSensorLightMeasurements/      # Query light measurements for a sensor
 │       ├── RecordAirQualityMeasurement/     # Record an incoming air-quality measurement
 │       ├── RecordClimateMeasurement/        # Record an incoming climate measurement
+│       ├── RecordLightMeasurement/           # Record an incoming light measurement
 │       └── Shared/
 │           ├── Results/    # Outcomes and rejection reasons
 │           └── Validation/ # Shared telemetry validation

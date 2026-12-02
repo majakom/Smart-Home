@@ -85,10 +85,22 @@ public class AirQualityMeasurementMappingTests
                 nameof(AirQualityMeasurement.ReceivedAtUtc)
             );
 
+        IProperty pm25 =
+            GetProperty<AirQualityMeasurement>(
+                nameof(AirQualityMeasurement.Pm25MicrogramsPerCubicMeter)
+            );
+
+        IProperty pm10 =
+            GetProperty<AirQualityMeasurement>(
+                nameof(AirQualityMeasurement.Pm10MicrogramsPerCubicMeter)
+            );
+
         // Assert
         Assert.False(sourceMessageId.IsNullable);
         Assert.False(measuredAtUtc.IsNullable);
         Assert.False(receivedAtUtc.IsNullable);
+        Assert.True(pm25.IsNullable);
+        Assert.True(pm10.IsNullable);
     }
 
     [Fact]

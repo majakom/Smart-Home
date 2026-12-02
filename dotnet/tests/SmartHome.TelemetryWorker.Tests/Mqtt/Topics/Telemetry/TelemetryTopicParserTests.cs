@@ -58,6 +58,33 @@ public class TelemetryTopicParserTests
         Assert.Equal(SensorCategory.Climate, telemetryTopic.Category);
     }
 
+    [Fact]
+    public void TryParse_ReturnsLightTelemetryTopic_WhenTopicIsValid()
+    {
+        // Arrange
+        Guid deviceGuid = Guid.NewGuid();
+        Guid sensorGuid = Guid.NewGuid();
+
+        string topic =
+            $"smarthome/devices/{deviceGuid:D}/sensors/{sensorGuid:D}/telemetry/light";
+
+        // Act
+        bool result = TelemetryTopicParser.TryParse(
+            topic,
+            out TelemetryTopic? telemetryTopic,
+            out TelemetryTopicParseFailure failure
+        );
+
+        // Assert
+        Assert.True(result);
+        Assert.Equal(TelemetryTopicParseFailure.None, failure);
+        Assert.NotNull(telemetryTopic);
+
+        Assert.Equal(new DeviceId(deviceGuid), telemetryTopic.DeviceId);
+        Assert.Equal(new SensorId(sensorGuid), telemetryTopic.SensorId);
+        Assert.Equal(SensorCategory.Light, telemetryTopic.Category);
+    }
+
     [Theory]
     [InlineData(null)]
     [InlineData("")]
@@ -171,6 +198,8 @@ public class TelemetryTopicParserTests
     [InlineData("AirQuality")]
     [InlineData("Climate")]
     [InlineData("CLIMATE")]
+    [InlineData("Light")]
+    [InlineData("LIGHT")]
     public void TryParse_ReturnsUnsupportedCategory_WhenCategoryIsInvalid(
         string category)
     {

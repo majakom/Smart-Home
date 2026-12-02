@@ -47,6 +47,20 @@ public class TelemetryTopicFiltersTests
     }
 
     [Fact]
+    public void ForCategory_ReturnsLightFilter_WhenCategoryIsLight()
+    {
+        // Arrange
+        SensorCategory category = SensorCategory.Light;
+        string expected = "smarthome/devices/+/sensors/+/telemetry/light";
+
+        // Act
+        string result = TelemetryTopicFilters.ForCategory(category);
+
+        // Assert
+        Assert.Equal(expected, result);
+    }
+
+    [Fact]
     public void ForCategory_ThrowsArgumentOutOfRangeException_WhenCategoryIsUnsupported()
     {
         // Arrange

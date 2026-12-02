@@ -123,6 +123,38 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                     b.ToTable("climate_measurements", (string)null);
                 });
 
+            modelBuilder.Entity("SmartHome.Domain.Measurements.LightMeasurement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal?>("IlluminanceLux")
+                        .HasPrecision(11, 5)
+                        .HasColumnType("numeric(11,5)");
+
+                    b.Property<DateTime>("MeasuredAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("ReceivedAtUtc")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SensorId")
+                        .HasColumnType("uuid");
+
+                    b.Property<long>("SourceMessageId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SensorId", "MeasuredAtUtc");
+
+                    b.HasIndex("SensorId", "SourceMessageId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_light_measurements_SensorId_SourceMessageId");
+
+                    b.ToTable("light_measurements", (string)null);
+                });
+
             modelBuilder.Entity("SmartHome.Domain.Sensors.Sensor", b =>
                 {
                     b.Property<Guid>("Id")
@@ -173,6 +205,15 @@ namespace SmartHome.Infrastructure.Persistence.Migrations
                 });
 
             modelBuilder.Entity("SmartHome.Domain.Measurements.ClimateMeasurement", b =>
+                {
+                    b.HasOne("SmartHome.Domain.Sensors.Sensor", null)
+                        .WithMany()
+                        .HasForeignKey("SensorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SmartHome.Domain.Measurements.LightMeasurement", b =>
                 {
                     b.HasOne("SmartHome.Domain.Sensors.Sensor", null)
                         .WithMany()
