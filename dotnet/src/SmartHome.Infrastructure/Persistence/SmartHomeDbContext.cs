@@ -17,6 +17,7 @@ public sealed class SmartHomeDbContext : DbContext
     public DbSet<Sensor> Sensors => Set<Sensor>();
     public DbSet<AirQualityMeasurement> AirQualityMeasurements => Set<AirQualityMeasurement>();
     public DbSet<ClimateMeasurement> ClimateMeasurements => Set<ClimateMeasurement>();
+    public DbSet<LightMeasurement> LightMeasurements => Set<LightMeasurement>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

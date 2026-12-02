@@ -86,10 +86,22 @@ public class ClimateMeasurementMappingTests
                 nameof(ClimateMeasurement.ReceivedAtUtc)
             );
 
+        IProperty temperature =
+            GetProperty<ClimateMeasurement>(
+                nameof(ClimateMeasurement.TemperatureCelsius)
+            );
+
+        IProperty humidity =
+            GetProperty<ClimateMeasurement>(
+                nameof(ClimateMeasurement.RelativeHumidityPercent)
+            );
+
         // Assert
         Assert.False(sourceMessageId.IsNullable);
         Assert.False(measuredAtUtc.IsNullable);
         Assert.False(receivedAtUtc.IsNullable);
+        Assert.True(temperature.IsNullable);
+        Assert.True(humidity.IsNullable);
     }
 
     [Fact]

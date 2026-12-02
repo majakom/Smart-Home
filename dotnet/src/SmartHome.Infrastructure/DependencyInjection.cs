@@ -30,6 +30,8 @@ public static class DependencyInjection
         services.AddScoped<IAirQualityMeasurementWriter, EfAirQualityMeasurementWriter>();
         services.AddScoped<IClimateMeasurementReader, EfClimateMeasurementReader>();
         services.AddScoped<IClimateMeasurementWriter, EfClimateMeasurementWriter>();
+        services.AddScoped<ILightMeasurementReader, EfLightMeasurementReader>();
+        services.AddScoped<ILightMeasurementWriter, EfLightMeasurementWriter>();
 
         return services;
     }
