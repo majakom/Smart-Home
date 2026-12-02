@@ -34,6 +34,8 @@ public class DependencyInjectionTests
         services.AddSingleton(Substitute.For<IAirQualityMeasurementWriter>());
         services.AddSingleton(Substitute.For<IClimateMeasurementReader>());
         services.AddSingleton(Substitute.For<IClimateMeasurementWriter>());
+        services.AddSingleton(Substitute.For<ILightMeasurementReader>());
+        services.AddSingleton(Substitute.For<ILightMeasurementWriter>());
         
         services.AddLogging();
         services.AddTelemetryWorker(CreateConfiguration());
@@ -77,7 +79,8 @@ public class DependencyInjectionTests
         Assert.Collection(
             messageHandlers,
             handler => Assert.IsType<AirQualityMeasurementMessageHandler>(handler),
-            handler => Assert.IsType<ClimateMeasurementMessageHandler>(handler)
+            handler => Assert.IsType<ClimateMeasurementMessageHandler>(handler),
+            handler => Assert.IsType<LightMeasurementMessageHandler>(handler)
         );
         Assert.IsType<MqttHostedService>(hostedService);
 
@@ -109,6 +112,7 @@ public class DependencyInjectionTests
         Assert.Collection(
             scope2.ServiceProvider.GetServices<ITelemetryMessageHandler>(),
             handler => Assert.NotSame(messageHandlers.First(), handler),
+            handler => Assert.NotSame(messageHandlers.Skip(1).First(), handler),
             handler => Assert.NotSame(messageHandlers.Last(), handler)
         );
     }

@@ -36,6 +36,7 @@ public static class DependencyInjection
 
         services.AddScoped<ITelemetryMessageHandler, AirQualityMeasurementMessageHandler>();
         services.AddScoped<ITelemetryMessageHandler, ClimateMeasurementMessageHandler>();
+        services.AddScoped<ITelemetryMessageHandler, LightMeasurementMessageHandler>();
 
         services.AddHostedService<MqttHostedService>();
 

@@ -54,4 +54,24 @@ smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/climate
 
 The temperature and humidity values are optional and, when supplied, humidity must be between 0 and 100%.
 
+### Light
+
+**Topic:**
+
+```text
+smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/light
+```
+
+`light` maps to `SensorCategory.Light`. The worker deserializes this payload and passes it with the parsed device and sensor IDs to the Application light-measurement use case:
+
+```json
+{
+  "sourceMessageId": 42,
+  "measuredAtUtc": "2026-06-06T12:00:00Z",
+  "illuminanceLux": 450.0036
+}
+```
+
+`illuminanceLux` is optional and, when supplied, must be between 0 and 120,000 lux.
+
 For each new category, add a matching subsection here with its topic, Domain category, and handler behavior. Update `MqttTelemetryCategories` and the topic filters/parser to support its explicit wire name.
