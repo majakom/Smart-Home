@@ -46,6 +46,21 @@ public class SensorTests
     }
 
     [Fact]
+    public void Constructor_CreatesLightSensor_WhenCategoryIsLight()
+    {
+        // Act
+        Sensor sensor = new(
+            new DeviceId(Guid.NewGuid()),
+            SensorCategory.Light,
+            "Light Sensor",
+            "Sensor Model"
+        );
+
+        // Assert
+        Assert.Equal(SensorCategory.Light, sensor.Category);
+    }
+
+    [Fact]
     public void Constructor_TrimsNameAndModel_WhenArgumentsContainWhiteSpace()
     {
         // Arrange

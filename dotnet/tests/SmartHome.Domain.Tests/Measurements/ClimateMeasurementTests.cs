@@ -58,25 +58,14 @@ public class ClimateMeasurementTests
         Assert.Null(measurement.RelativeHumidityPercent);
     }
 
-    [Fact]
-    public void Constructor_ThrowsArgumentOutOfRangeException_WhenSourceMessageIdIsZero()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Constructor_ThrowsArgumentOutOfRangeException_WhenSourceMessageIdIsNotPositive(
+        long sourceMessageIdValue)
     {
         // Arrange
-        SourceMessageId sourceMessageId = new(0);
-
-        // Act
-        Action act = () => CreateMeasurement(sourceMessageId: sourceMessageId);
-
-        // Assert
-        ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(act);
-        Assert.Equal("sourceMessageId", exception.ParamName);
-    }
-
-    [Fact]
-    public void Constructor_ThrowsArgumentOutOfRangeException_WhenSourceMessageIdIsNegative()
-    {
-        // Arrange
-        SourceMessageId sourceMessageId = new(-1);
+        SourceMessageId sourceMessageId = new(sourceMessageIdValue);
 
         // Act
         Action act = () => CreateMeasurement(sourceMessageId: sourceMessageId);
