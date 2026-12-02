@@ -5,4 +5,5 @@ public enum SensorCategory
     AirQuality,
     Climate,
     Light,
+    Soil,
 }
