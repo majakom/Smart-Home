@@ -54,3 +54,24 @@ SmartHome.TelemetryWorker/
 ```
 
 The worker receives MQTT messages and routes them to handlers, which map payloads into Application requests. For supported message topics and their handling, see the [MQTT Topics guide](Mqtt/Topics/README.md).
+
+## Message flow
+
+The flow has two parts: the hosted service connects and subscribes to MQTT, then each received message is routed to an Application use case.
+
+### Connect and subscribe
+
+1. `HostedServices/MqttHostedService.cs` loads the TLS certificates, creates the MQTT client, and registers message handlers through `MqttMessageProcessor` before connecting to the broker.
+2. After connecting, it calls `MqttMessageProcessor.SubscribeAsync`.
+3. `Mqtt/Receiving/MqttMessageProcessor.cs` asks each registered `IMqttMessageSubscriber` to subscribe. `Mqtt/Receiving/Telemetry/TelemetrySubscriber.cs` subscribes to the telemetry topic filters for air-quality, climate, and light messages.
+4. If the connection or subscription fails, `MqttHostedService` waits for the configured reconnect delay and tries again.
+
+### Handle a message
+
+1. `TelemetrySubscriber` receives the MQTT message and passes its topic and payload to `TelemetryMessageDispatcher`.
+2. `Mqtt/Receiving/Telemetry/TelemetryMessageDispatcher.cs` uses `Mqtt/Topics/Telemetry/TelemetryTopicParser.cs` to validate the topic and extract the device ID, sensor ID, and measurement category. It creates a dependency-injection scope and selects the handler registered for that category.
+3. The category handler under `Mqtt/Receiving/Telemetry/Handlers/` deserializes the payload using its contract under `Mqtt/Contracts/Incoming/Telemetry/`. For example, `LightMeasurementMessageHandler.cs` reads `LightMeasurementMessage.cs` and creates a `RecordLightMeasurementRequest` from the payload and IDs in the topic.
+4. The handler calls the matching Application use case, such as `RecordLightMeasurementUseCase.ExecuteAsync`. The use case performs request and telemetry-source validation, creates the Domain measurement, and uses Application abstractions to save it. Business validation and persistence do not belong in the MQTT handler.
+5. The handler logs whether the use case recorded, rejected, or identified the message as a duplicate.
+
+The same routing pattern is used for air-quality and climate measurements. Their topic names and payload fields are listed in the [MQTT Topics guide](Mqtt/Topics/README.md).
