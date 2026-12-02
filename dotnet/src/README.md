@@ -2,17 +2,17 @@
 
 This directory contains the .NET part of SmartHome. The solution is organized by architectural layer and executable host: core business code is kept separate from database and network adapters, while each runnable process has its own project.
 
-The Domain, Application, PostgreSQL Infrastructure, DbMigrator, climate and air-quality telemetry worker, and API have initial implementations. The Web project is still a template scaffold, and InfluxDB synchronization remains planned. Project-specific configuration, usage, and structure are documented in the linked READMEs.
+The Domain, Application, PostgreSQL Infrastructure, DbMigrator, climate, air-quality and light telemetry flows, and API have initial implementations. The Web project is still a template scaffold, and InfluxDB synchronization remains planned. Project-specific configuration, usage, and structure are documented in the linked READMEs.
 
 ## Projects and responsibilities
 
 | Project | Current responsibility | References | Guide |
 | --- | --- | --- | --- |
 | `SmartHome.Domain` | Business entities, value objects, and rules; no infrastructure dependencies. | None | [README](SmartHome.Domain/README.md) |
-| `SmartHome.Application` | Climate and air-quality measurement use cases, validation, and ports for persistence. | `Domain` | [README](SmartHome.Application/README.md), [Use cases](SmartHome.Application/UseCases/README.md) |
+| `SmartHome.Application` | Climate, air-quality, and light measurement use cases, validation, and ports for persistence. | `Domain` | [README](SmartHome.Application/README.md), [Use cases](SmartHome.Application/UseCases/README.md) |
 | `SmartHome.Infrastructure` | PostgreSQL persistence adapters, EF Core mappings, and migrations. | `Application`, `Domain` | [README](SmartHome.Infrastructure/README.md) |
-| `SmartHome.Api` | HTTP API for listing devices and sensors and querying a sensor's climate measurements; includes liveness and PostgreSQL readiness checks. | `Application`, `Infrastructure` | [README](SmartHome.Api/README.md) |
-| `SmartHome.TelemetryWorker` | Receives climate and air-quality telemetry over MQTT and records measurements through Application. | `Application`, `Infrastructure` | [README](SmartHome.TelemetryWorker/README.md), [MQTT topics](SmartHome.TelemetryWorker/Mqtt/Topics/README.md) |
+| `SmartHome.Api` | HTTP API for listing devices and sensors and querying a sensor's measurements; includes liveness and PostgreSQL readiness checks. | `Application`, `Infrastructure` | [README](SmartHome.Api/README.md) |
+| `SmartHome.TelemetryWorker` | Receives climate, air-quality, and light telemetry over MQTT and records measurements through Application. | `Application`, `Infrastructure` | [README](SmartHome.TelemetryWorker/README.md), [MQTT topics](SmartHome.TelemetryWorker/Mqtt/Topics/README.md) |
 | `SmartHome.DbMigrator` | One-shot executable that applies pending EF Core migrations to PostgreSQL. | `Infrastructure` | [README](SmartHome.DbMigrator/README.md) |
 | `SmartHome.Web` | Blazor WebAssembly template scaffold; not yet connected to the API. | No server-side project reference | — |
 
