@@ -361,6 +361,7 @@ public class AirQualityMeasurementMessageHandlerTests
 
             Handler = new AirQualityMeasurementMessageHandler(
                 useCase,
+                Substitute.For<ITimeSeriesWriter>(),
                 new TelemetryOutcomeLogger(OutcomeLogger),
                 HandlerLogger
             );

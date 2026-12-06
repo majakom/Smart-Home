@@ -5,6 +5,8 @@ using SmartHome.TelemetryWorker.Mqtt.Connection;
 using SmartHome.TelemetryWorker.Mqtt.Receiving;
 using SmartHome.TelemetryWorker.Mqtt.Receiving.Telemetry;
 using SmartHome.TelemetryWorker.Mqtt.Receiving.Telemetry.Handlers;
+using SmartHome.Infrastructure;
+using SmartHome.Infrastructure.InfluxDb.Configuration;
 
 namespace SmartHome.TelemetryWorker;
 
@@ -24,6 +26,18 @@ public static class DependencyInjection
             .AddOptions<MqttOptions>()
             .Bind(configuration.GetSection(MqttOptions.SectionName))
             .ValidateOnStart();
+
+        services.AddSingleton<
+            IValidateOptions<InfluxDbOptions>,
+            InfluxDbOptionsValidator
+        >();
+
+        services
+            .AddOptions<InfluxDbOptions>()
+            .Bind(configuration.GetSection(InfluxDbOptions.SectionName))
+            .ValidateOnStart();
+
+        services.AddInfluxDb();
 
         services.AddSingleton<MqttCertificateLoader>();
         services.AddSingleton<MqttClientFactory>();

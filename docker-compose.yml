@@ -63,6 +63,12 @@ services:
       # MQTT Credentials
       Mqtt__Credentials__Username: ${Mqtt__Credentials__Username:?Mqtt__Credentials__Username is not set in .env}
       Mqtt__Credentials__Password: ${Mqtt__Credentials__Password:?Mqtt__Credentials__Password is not set in .env}
+
+      # InfluxDB Cloud
+      InfluxDb__Url: ${InfluxDb__Url:?InfluxDb__Url is not set in .env}
+      InfluxDb__Organization: ${InfluxDb__Organization:?InfluxDb__Organization is not set in .env}
+      InfluxDb__Bucket: ${InfluxDb__Bucket:?InfluxDb__Bucket is not set in .env}
+      InfluxDb__Token: ${InfluxDb__Token:?InfluxDb__Token is not set in .env}
     volumes:
       - ./dotnet/src/SmartHome.TelemetryWorker/certificates:/app/certificates:ro
     depends_on:

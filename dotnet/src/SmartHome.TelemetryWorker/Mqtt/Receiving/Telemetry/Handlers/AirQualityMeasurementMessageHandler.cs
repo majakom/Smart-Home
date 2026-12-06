@@ -1,5 +1,7 @@
 using System.Text.Json;
+using SmartHome.Application.Abstractions.Telemetry;
 using SmartHome.Application.UseCases.Telemetry.RecordAirQualityMeasurement;
+using SmartHome.Application.UseCases.Telemetry.Shared.Results;
 using SmartHome.Domain.Measurements;
 using SmartHome.Domain.Sensors;
 using SmartHome.TelemetryWorker.Mqtt.Contracts.Incoming.Telemetry;
@@ -10,16 +12,19 @@ namespace SmartHome.TelemetryWorker.Mqtt.Receiving.Telemetry.Handlers;
 public sealed class AirQualityMeasurementMessageHandler : ITelemetryMessageHandler
 {
     private readonly RecordAirQualityMeasurementUseCase _useCase;
+    private readonly ITimeSeriesWriter _timeSeriesWriter;
     private readonly TelemetryOutcomeLogger _outcomeLogger;
     private readonly ILogger<AirQualityMeasurementMessageHandler> _logger;
 
     public AirQualityMeasurementMessageHandler(
         RecordAirQualityMeasurementUseCase useCase,
+        ITimeSeriesWriter timeSeriesWriter,
         TelemetryOutcomeLogger outcomeLogger,
         ILogger<AirQualityMeasurementMessageHandler> logger
     )
     {
         _useCase = useCase;
+        _timeSeriesWriter = timeSeriesWriter;
         _outcomeLogger = outcomeLogger;
         _logger = logger;
     }
@@ -66,6 +71,33 @@ public sealed class AirQualityMeasurementMessageHandler : ITelemetryMessageHandl
         );
 
         RecordAirQualityMeasurementResult result = await _useCase.ExecuteAsync(request, cancellationToken);
+
+        if (result.Outcome == TelemetryOutcome.Recorded)
+        {
+            try
+            {
+                await _timeSeriesWriter.WriteAirQualityAsync(
+                    request.SensorId,
+                    request.SourceMessageId,
+                    request.MeasuredAtUtc,
+                    request.Pm25MicrogramsPerCubicMeter,
+                    request.Pm10MicrogramsPerCubicMeter,
+                    cancellationToken
+                );
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception exception)
+            {
+                _logger.LogError(
+                    exception,
+                    "Failed to write air-quality measurement for sensor {SensorId} to InfluxDB; the PostgreSQL record remains saved.",
+                    topic.SensorId
+                );
+            }
+        }
 
         _outcomeLogger.Log(
             result.Outcome,

@@ -75,7 +75,11 @@ public class DependencyInjectionTests
 
         // Assert
         IHostedService hostedService =
-            Assert.Single(serviceProvider.GetServices<IHostedService>());
+            Assert.Single(
+                serviceProvider
+                    .GetServices<IHostedService>()
+                    .OfType<MqttHostedService>()
+            );
 
         Assert.IsType<TelemetrySubscriber>(subscriber);
         Assert.Collection(
@@ -183,7 +187,11 @@ public class DependencyInjectionTests
             ["Mqtt:Credentials:Password"] = "test-password",
             ["Mqtt:Tls:CaCertificatePath"] = "ca.crt",
             ["Mqtt:Tls:ClientCertificatePath"] = "client.crt",
-            ["Mqtt:Tls:ClientKeyPath"] = "client.key"
+            ["Mqtt:Tls:ClientKeyPath"] = "client.key",
+            ["InfluxDb:Url"] = "https://influx.example",
+            ["InfluxDb:Organization"] = "test-org",
+            ["InfluxDb:Bucket"] = "test-bucket",
+            ["InfluxDb:Token"] = "test-token"
         };
 
         return new ConfigurationBuilder()

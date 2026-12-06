@@ -321,6 +321,7 @@ public class LightMeasurementMessageHandlerTests
 
             Handler = new LightMeasurementMessageHandler(
                 useCase,
+                Substitute.For<ITimeSeriesWriter>(),
                 new TelemetryOutcomeLogger(OutcomeLogger),
                 HandlerLogger
             );

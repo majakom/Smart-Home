@@ -361,6 +361,7 @@ public class SoilMeasurementMessageHandlerTests
 
             Handler = new SoilMeasurementMessageHandler(
                 useCase,
+                Substitute.For<ITimeSeriesWriter>(),
                 new TelemetryOutcomeLogger(OutcomeLogger),
                 HandlerLogger
             );

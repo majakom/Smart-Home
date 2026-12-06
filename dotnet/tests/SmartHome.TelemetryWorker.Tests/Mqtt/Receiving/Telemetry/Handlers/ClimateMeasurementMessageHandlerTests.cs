@@ -361,6 +361,7 @@ public class ClimateMeasurementMessageHandlerTests
 
             Handler = new ClimateMeasurementMessageHandler(
                 useCase,
+                Substitute.For<ITimeSeriesWriter>(),
                 new TelemetryOutcomeLogger(OutcomeLogger),
                 HandlerLogger
             );
