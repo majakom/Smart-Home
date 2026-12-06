@@ -56,6 +56,7 @@ Use [SmartHome.Api.http](SmartHome.Api.http) for the same requests directly from
 | `GET` | `/api/sensors/{sensorId}/measurements/air-quality?fromUtc={fromUtc}&toUtc={toUtc}&limit={limit}` | Get air quality measurements in a time range. `limit` is optional and defaults to `100`; the supported range is `1` to `500`. `fromUtc` and `toUtc` must be valid timestamps. |
 | `GET` | `/api/sensors/{sensorId}/measurements/climate?fromUtc={fromUtc}&toUtc={toUtc}&limit={limit}` | Get climate measurements in a time range. `limit` is optional and defaults to `100`; the supported range is `1` to `500`. `fromUtc` and `toUtc` must be valid timestamps. |
 | `GET` | `/api/sensors/{sensorId}/measurements/light?fromUtc={fromUtc}&toUtc={toUtc}&limit={limit}` | Get light measurements in a time range. `limit` is optional and defaults to `100`; the supported range is `1` to `500`. `fromUtc` and `toUtc` must be valid timestamps. |
+| `GET` | `/api/sensors/{sensorId}/measurements/soil?fromUtc={fromUtc}&toUtc={toUtc}&limit={limit}` | Get soil measurements in a time range. `limit` is optional and defaults to `100`; the supported range is `1` to `500`. `fromUtc` and `toUtc` must be valid timestamps. |
 
 ## Health checks
 

@@ -74,4 +74,25 @@ smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/light
 
 `illuminanceLux` is optional and, when supplied, must be between 0 and 120,000 lux.
 
+### Soil
+
+**Topic:**
+
+```text
+smarthome/devices/{deviceId}/sensors/{sensorId}/telemetry/soil
+```
+
+`soil` maps to `SensorCategory.Soil`. The worker deserializes this payload and passes it with the parsed device and sensor IDs to the Application soil-measurement use case:
+
+```json
+{
+  "sourceMessageId": 42,
+  "measuredAtUtc": "2026-06-06T12:00:00Z",
+  "temperatureCelsius": 21.5,
+  "moisturePercent": 40
+}
+```
+
+The temperature and moisture values are optional and, when supplied, moisture must be between 0 and 100%.
+
 For each new category, add a matching subsection here with its topic, Domain category, and handler behavior. Update `MqttTelemetryCategories` and the topic filters/parser to support its explicit wire name.

@@ -61,6 +61,21 @@ public class SensorTests
     }
 
     [Fact]
+    public void Constructor_CreatesSoilSensor_WhenCategoryIsSoil()
+    {
+        // Act
+        Sensor sensor = new(
+            new DeviceId(Guid.NewGuid()),
+            SensorCategory.Soil,
+            "Soil Sensor",
+            "Sensor Model"
+        );
+
+        // Assert
+        Assert.Equal(SensorCategory.Soil, sensor.Category);
+    }
+
+    [Fact]
     public void Constructor_TrimsNameAndModel_WhenArgumentsContainWhiteSpace()
     {
         // Arrange
